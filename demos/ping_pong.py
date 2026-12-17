@@ -9,6 +9,7 @@
 
 import matplotlib.pyplot as plt
 from adapt_common.reduction import function_data_max, function_data_min
+from adapt_common.transfer import project as supermesh_project
 from firedrake import *
 from firedrake.pyplot import tricontourf, triplot
 
@@ -137,8 +138,8 @@ quantities["minimum"]["project"] = [initial_min]
 quantities["maximum"]["project"] = [initial_max]
 f_proj = Function(V_A).assign(source)
 for _ in range(niter):
-    project(f_proj, tmp)
-    project(tmp, f_proj)
+    supermesh_project(f_proj, tmp)
+    supermesh_project(tmp, f_proj)
     quantities["integral"]["project"].append(assemble(f_proj * dx))
     quantities["minimum"]["project"].append(function_data_min(f_proj))
     quantities["maximum"]["project"].append(function_data_max(f_proj))
@@ -187,8 +188,8 @@ quantities["minimum"]["bounded"] = [initial_min]
 quantities["maximum"]["bounded"] = [initial_max]
 f_bounded = Function(V_A).assign(source)
 for _ in range(niter):
-    project(f_bounded, tmp, bounded=True)
-    project(tmp, f_bounded, bounded=True)
+    supermesh_project(f_bounded, tmp, bounded=True)
+    supermesh_project(tmp, f_bounded, bounded=True)
     quantities["integral"]["bounded"].append(assemble(f_bounded * dx))
     quantities["minimum"]["bounded"].append(function_data_min(f_bounded))
     quantities["maximum"]["bounded"].append(function_data_max(f_bounded))
