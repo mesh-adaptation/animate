@@ -1,8 +1,8 @@
 import unittest
 
+import firedrake as fd
 import numpy as np
 import ufl
-from firedrake.utility_meshes import UnitTriangleMesh
 from parameterized import parameterized
 
 from animate.math import construct_basis, gram_schmidt
@@ -20,13 +20,12 @@ class TestOrthogonalisation(unittest.TestCase):
         with self.assertRaises(TypeError) as cm:
             gram_schmidt(np.ones(2), [1, 2])
         msg = (
-            "Inconsistent vector types:"
-            " '<class 'numpy.ndarray'>' vs. '<class 'list'>'."
+            "Inconsistent vector types: '<class 'numpy.ndarray'>' vs. '<class 'list'>'."
         )
         self.assertEqual(str(cm.exception), msg)
 
     def test_gram_schmidt_type_error_ufl(self):
-        x = ufl.SpatialCoordinate(UnitTriangleMesh())
+        x = ufl.SpatialCoordinate(fd.UnitTriangleMesh())
         with self.assertRaises(TypeError) as cm:
             gram_schmidt(x, [1, 2])
         msg = (
@@ -64,8 +63,11 @@ class TestOrthogonalisation(unittest.TestCase):
 
     def test_basis_ufl_type_error(self):
         with self.assertRaises(TypeError) as cm:
-            construct_basis(UnitTriangleMesh())
-        msg = "Expected UFL Expr, not '<class 'firedrake.mesh.MeshGeometry'>'."
+            construct_basis(fd.UnitTriangleMesh())
+        msg = (
+            "Expected UFL Expr, not "
+            "'<class 'firedrake.mesh.geometry.MeshGeometry'>'."
+        )
         self.assertEqual(str(cm.exception), msg)
 
     @parameterized.expand([[2], [3]])
