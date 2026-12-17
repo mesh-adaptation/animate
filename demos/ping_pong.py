@@ -75,8 +75,8 @@ quantities = {
 f_interp = Function(V_A).assign(source)
 tmp = Function(V_B)
 for _ in range(niter):
-    interpolate(f_interp, tmp)
-    interpolate(tmp, f_interp)
+    tmp.interpolate(f_interp)
+    f_interp.interpolate(tmp)
     quantities["integral"]["interpolate"].append(assemble(f_interp * dx))
     quantities["minimum"]["interpolate"].append(function_data_min(f_interp))
     quantities["maximum"]["interpolate"].append(function_data_max(f_interp))
