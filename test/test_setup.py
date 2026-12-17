@@ -1,8 +1,5 @@
+import firedrake as fd
 import ufl
-from firedrake.function import Function
-from firedrake.functionspace import TensorFunctionSpace
-from firedrake.mesh import Mesh, MeshGeometry
-from firedrake.utility_meshes import CubeMesh, IntervalMesh, SquareMesh
 
 from animate.metric import RiemannianMetric
 
@@ -20,17 +17,17 @@ def uniform_mesh(dim, n=5, length=1, recentre=False, **kwargs):
     constructor.
     """
     if dim == 1:
-        mesh = IntervalMesh(n, length, **kwargs)
+        mesh = fd.IntervalMesh(n, length, **kwargs)
     elif dim == 2:
-        mesh = SquareMesh(n, n, length, **kwargs)
+        mesh = fd.SquareMesh(n, n, length, **kwargs)
     elif dim == 3:
-        mesh = CubeMesh(n, n, n, length, **kwargs)
+        mesh = fd.CubeMesh(n, n, n, length, **kwargs)
     else:
         raise ValueError(f"Can only adapt in 2D or 3D, not {dim}D")
     if recentre:
-        coords = Function(mesh.coordinates)
+        coords = fd.Function(mesh.coordinates)
         coords.interpolate(2 * (coords - ufl.as_vector([0.5 * length] * dim)))
-        return Mesh(coords)
+        return fd.Mesh(coords)
     return mesh
 
 
@@ -44,8 +41,8 @@ def uniform_metric(mesh, a=100.0, metric_parameters=None):
     :param: parameters to pass to PETSc's Riemannian metric
     """
     metric_parameters = metric_parameters or {}
-    if isinstance(mesh, MeshGeometry):
-        function_space = TensorFunctionSpace(mesh, "CG", 1)
+    if isinstance(mesh, fd.MeshGeometry):
+        function_space = fd.TensorFunctionSpace(mesh, "CG", 1)
     else:
         function_space = mesh
         mesh = function_space.mesh()
