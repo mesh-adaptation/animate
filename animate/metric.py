@@ -16,12 +16,11 @@ try:
 except ImportError:
     from petsctools import OptionsManager
 
-from adapt_common.recovery import recover_hessian
+from adapt_common.recovery import recover_boundary_hessian, recover_hessian
 from adapt_common.reduction import function_data_min, function_data_sum
 from adapt_common.transfer import clement_interpolant
 
 from ._kernel import get_metric_kernel
-from .recovery import recover_boundary_hessian
 
 __all__ = ["RiemannianMetric", "determine_metric_complexity", "intersect_on_boundary"]
 
