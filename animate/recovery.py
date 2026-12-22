@@ -4,12 +4,11 @@ Driver functions for derivative recovery.
 
 import firedrake
 import ufl
+from adapt_common.math import construct_basis
 from adapt_common.quality import QualityMeasure
 from adapt_common.reduction import function_data_max
 from adapt_common.transfer import clement_interpolant_boundary
 from firedrake.petsc import PETSc
-
-from .math import construct_basis
 
 __all__ = ["recover_boundary_hessian"]
 
