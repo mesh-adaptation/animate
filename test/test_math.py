@@ -64,7 +64,7 @@ class TestOrthogonalisation(unittest.TestCase):
     def test_basis_ufl_type_error(self):
         with self.assertRaises(TypeError) as cm:
             construct_basis(fd.UnitTriangleMesh())
-        msg = "Expected UFL Expr, not '<class 'firedrake.mesh.MeshGeometry'>'."
+        msg = "Expected UFL Expr, not '<class 'firedrake.mesh.geometry.MeshGeometry'>'."
         self.assertEqual(str(cm.exception), msg)
 
     @parameterized.expand([[2], [3]])
