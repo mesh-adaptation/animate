@@ -8,6 +8,7 @@ import firedrake.checkpointing as fchk
 import firedrake.functionspace as ffs
 import firedrake.mesh as fmesh
 from firedrake import COMM_SELF, COMM_WORLD
+from firedrake.mesh.topology import _generate_default_mesh_topology_name
 from firedrake.petsc import PETSc
 from firedrake.projection import Projector
 
@@ -108,7 +109,7 @@ class MetricBasedAdaptor(AdaptorBase):
         reordered = to_petsc_local_numbering(v, self.metric.function_space())
         v.destroy()
         newplex = self.metric._plex.adaptMetric(reordered, "Face Sets", "Cell Sets")
-        newplex.setName(fmesh._generate_default_mesh_topology_name(self.name))
+        newplex.setName(_generate_default_mesh_topology_name(self.name))
         reordered.destroy()
         return fmesh.Mesh(
             newplex,
