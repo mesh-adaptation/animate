@@ -4,6 +4,7 @@ Test interpolation schemes.
 
 import unittest
 
+import firedrake as fd
 import numpy as np
 import pytest
 import ufl
@@ -19,7 +20,6 @@ from firedrake.functionspace import (
     VectorFunctionSpace,
 )
 from firedrake.norms import errornorm
-from firedrake.utility_meshes import UnitSquareMesh
 from parameterized import parameterized
 
 from animate.interpolation import (
@@ -36,7 +36,7 @@ class TestClement(unittest.TestCase):
 
     def setUp(self):
         n = 5
-        self.mesh = UnitSquareMesh(n, n)
+        self.mesh = fd.UnitSquareMesh(n, n)
         self.P0 = FunctionSpace(self.mesh, "DG", 0)
         self.P1 = FunctionSpace(self.mesh, "CG", 1)
 
@@ -132,8 +132,8 @@ class TestTransfer(unittest.TestCase):
     """
 
     def setUp(self):
-        self.source_mesh = UnitSquareMesh(4, 4, diagonal="left")
-        self.target_mesh = UnitSquareMesh(4, 5, diagonal="right")
+        self.source_mesh = fd.UnitSquareMesh(4, 4, diagonal="left")
+        self.target_mesh = fd.UnitSquareMesh(4, 5, diagonal="right")
 
     def sinusoid(self, source=True):
         x, y = ufl.SpatialCoordinate(self.source_mesh if source else self.target_mesh)
