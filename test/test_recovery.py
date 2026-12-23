@@ -5,12 +5,12 @@ Test derivative recovery techniques.
 import unittest
 
 import ufl
+from adapt_common.math import construct_basis
 from firedrake.assemble import assemble
 from firedrake.functionspace import TensorFunctionSpace
 from parameterized import parameterized
 from sensors import bowl, mesh_for_sensors
 
-from animate.math import construct_basis
 from animate.metric import RiemannianMetric
 
 # ---------------------------
